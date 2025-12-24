@@ -1,0 +1,4 @@
+{
+  "jwtPrivateKey": "test_jwt_key",
+  "db": "mongodb://localhost/inventory_rental_tests"
+}
