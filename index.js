@@ -6,6 +6,7 @@ require('./startup/logging')();
 require('./startup/config')();
 require('./startup/validation')();
 require('./startup/db')();
+require('./startup/swagger')(app);  
 require('./startup/prod')(app);
 require('./startup/routes')(app);
 

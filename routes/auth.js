@@ -7,6 +7,41 @@ const router = express.Router();
 const validate = require('../middleware/validate');
 const { Staff } = require('../models/staff');
 
+/**
+ * @swagger
+ * /api/auth:
+ *   post:
+ *     summary: Login staff and return JWT
+ *     description: Authenticates staff using email and password and returns a JWT token.
+ *     tags:
+ *       - Auth
+ *     security: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 example: admin@example.com
+ *               password:
+ *                 type: string
+ *                 example: 12345
+ *     responses:
+ *       200:
+ *         description: Successful login
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/LoginResponse'
+ *       400:
+ *         description: Invalid email or password
+ */
 // POST /api/auth  → Login
 router.post('/', validate(validateAuth), async (req, res) => {
   const staff = await Staff.findOne({ email: req.body.email });

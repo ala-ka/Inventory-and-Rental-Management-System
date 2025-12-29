@@ -8,6 +8,46 @@ const validate = require('../middleware/validate');
 const express = require('express');
 const router = express.Router();
 
+/**
+ * @swagger
+ * /api/returns:
+ *   post:
+ *     summary: Process a rental return
+ *     description: Calculates rental fee and updates stockCount. Requires authentication.
+ *     tags:
+ *       - Returns
+ *     security:
+ *       - xAuthToken: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - clientId
+ *               - itemId
+ *             properties:
+ *               clientId:
+ *                 type: string
+ *                 example: "64ffb1c2a3f4a2b1c2d3e4f5"
+ *               itemId:
+ *                 type: string
+ *                 example: "6500a1b2c3d4e5f678901234"
+ *     responses:
+ *       200:
+ *         description: Processed rental return
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Rental'
+ *       400:
+ *         description: Return already processed or invalid input
+ *       401:
+ *         description: Unauthorized
+ *       404:
+ *         description: Rental not found
+ */
 // POST /api/returns → process return
 router.post('/', [auth, validate(validateReturn)], async (req, res) => {
   const { error } = validateReturn(req.body); 
