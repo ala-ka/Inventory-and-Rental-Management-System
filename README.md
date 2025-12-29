@@ -58,6 +58,18 @@ This project is backend-focused and demonstrates clean architecture principles, 
 
 - `POST /api/returns` – Process item return and calculate rental fee
 
+### 📖 API Documentation (Swagger)
+
+All API endpoints are documented using Swagger (OpenAPI 3.0).  
+You can access the interactive documentation and try endpoints directly at:
+
+`http://localhost:3000/api-docs`
+
+The documentation includes:
+- Request & response schemas for all endpoints
+- JWT authentication for protected routes
+- Endpoint descriptions and examples
+
 ## 🔒 Authentication
 
 This API uses JWT (JSON Web Tokens).
@@ -67,6 +79,8 @@ Protected routes require the token in the request header:
 ```
 x-auth-token: <jwt_token>
 ```
+Protected routes require a JWT token.  
+Generate a token by logging in via `POST /api/auth` and then click the "Authorize" button in Swagger UI to enter the token for accessing protected routes.
 
 ## 🚀 Getting Started
 
@@ -214,6 +228,7 @@ Inventory-and-Rental-Management-System/
 ## 🔧 Development
 
 - **Development mode:** `npm run dev`
+- **View API docs:** Open `http://localhost:3000/api-docs` in your browser to explore and test the API
 - **Production start:** `npm start`
 
 ## 📝 Notes
